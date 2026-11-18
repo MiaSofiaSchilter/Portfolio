@@ -1,44 +1,531 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap');
+
+:root {
+    --farbe-hintergrund: #fff;
+    --farbe-bedienfeld: #fff;
+    --farbe-platzhalter: #e8e8e8;
+    --farbe-rasterlinie: #aaa;
+    --schrift-familie-ueberschrift: Helvetica, Arial, sans-serif;
+    --schriftgroesse-ueberschrift: 3rem;
+    --abstand-layout: 1rem;
+}
+
+/* Basis: Alle Elemente verwenden ihre ganze berechnete Breite. */
 * {
     box-sizing: border-box;
 }
 
-
-.container-1 {
-
+body {
+    margin: 0;
+    background-color: var(--farbe-hintergrund);
 }
 
-.container-2 {
-
+p {
+    font-family: "Oxanium", sans-serif;
 }
 
-.container-3 {
-
+/* Komponenten: Der Farbwähler bleibt unten rechts erreichbar. */
+.hintergrundwahl {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #000;
+    border-radius: 999rem;
+    background-color: var(--farbe-bedienfeld);
+    font-family: var(--schrift-familie-ueberschrift);
 }
 
-.container-4 {
-
+.hintergrundwahl__farbe {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid #000;
+    background: transparent;
+    cursor: pointer;
 }
 
-.container-5 {
 
+/* Basis: Überschriften verwenden Helvetica und eine grössere Schriftstufe. */
+h1 {
+    font-family: var(--schrift-familie-ueberschrift);
+    font-size: var(--schriftgroesse-ueberschrift);
 }
 
-.container-6 {
-
+/* Komponenten: Der Work-Link sitzt am rechten Rand des Seitenrasters. */
+.seitenkopf {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    justify-content: end;
+    column-gap: 0.5rem;
+    width: calc(100vw - 4vh);
+    margin-top: 2vh;
+    margin-right: auto;
+    margin-bottom: 0;
+    margin-left: auto;
 }
 
-.container-7 {
-
+.seitenkopf--randbild {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
 }
 
-.container-8 {
-
+.seitenkopf__link {
+    padding: 0.05rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 999rem;
+    color: inherit;
+    font-family: var(--schrift-familie-ueberschrift);
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
 }
 
-.container-9 {
-
+.seitenfuss__link,
+.seitenfuss__text {
+    padding: 0.03rem 0.35rem;
+    border: 1px solid currentColor;
+    border-radius: 999rem;
+    color: inherit;
+    font-family: var(--schrift-familie-ueberschrift);
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
 }
 
-.container-10 {
-
+/* Die drei Footerfelder stehen zentriert und mit dem gleichen Seitenrand wie der Header. */
+.seitenfuss {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    width: calc(100vw - 4vh);
+    margin: 16vh auto 2vh;
 }
+
+.sprachwahl {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    align-items: center;
+    column-gap: 0.15rem;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid currentColor;
+    border-radius: 999rem;
+    font-family: var(--schrift-familie-ueberschrift);
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.sprachwahl__knopf {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+.sprachwahl__knopf[aria-pressed="true"] {
+    font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+    .seitenkopf__link,
+    .sprachwahl {
+        font-size: 1.5rem;
+    }
+}
+
+.seitenkopf__link:hover,
+.seitenkopf__link:focus-visible,
+.seitenfuss__link:hover,
+.seitenfuss__link:focus-visible {
+    border-color: #000;
+    background-color: #000;
+    color: #fff;
+}
+
+/* Layout: Das Raster hält die zehn Projektfelder gleichmässig auseinander. */
+.projekt-raster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 1rem;
+    width: min(100% - 2rem, 58rem);
+    height: 65vh;
+    margin: 12vh auto 2vh;
+}
+
+/* Komponenten: Die Felder bleiben leer, bis später Bilder eingesetzt werden. */
+.projekt-raster__feld {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    width: min(50vw, 8rem);
+    background-color: var(--farbe-platzhalter);
+    border: 1px solid var(--farbe-rasterlinie);
+    transition: transform 0.25s ease;
+}
+
+
+.projekt-raster__feld:hover,
+.projekt-raster__feld:focus-visible {
+    transform: scale(1.2);
+    z-index: 4;
+}
+
+.projekt-raster__bild {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.projekt-raster__titel {
+    position: fixed;
+    z-index: 10;
+    max-width: calc(100vw - 1rem);
+    padding: 0.05rem 0.5rem;
+    border: 1px solid #000;
+    border-radius: 999rem;
+    background-color: #fff;
+    color: #000;
+    font-family: var(--schrift-familie-ueberschrift);
+    font-size: 1.5rem;
+    line-height: 1;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+}
+
+.projekt-raster__titel--sichtbar {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ab 1024 px liegen die Felder überlappend um die Mitte. */
+@media (min-width: 64rem) {
+    .projekt-raster {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .projekt-raster__feld {
+        width: min(135%, 11rem);
+        z-index: 1;
+    }
+
+    .projekt-raster__feld:nth-child(1),
+    .projekt-raster__feld:nth-child(10) { grid-column: 3; }
+    .projekt-raster__feld:nth-child(2),
+    .projekt-raster__feld:nth-child(9) { grid-column: 4; }
+    .projekt-raster__feld:nth-child(1),
+    .projekt-raster__feld:nth-child(2) { grid-row: 1; }
+    .projekt-raster__feld:nth-child(3),
+    .projekt-raster__feld:nth-child(4) { grid-row: 2; }
+    .projekt-raster__feld:nth-child(5),
+    .projekt-raster__feld:nth-child(6) { grid-row: 3; }
+    .projekt-raster__feld:nth-child(7),
+    .projekt-raster__feld:nth-child(8) { grid-row: 4; }
+    .projekt-raster__feld:nth-child(9),
+    .projekt-raster__feld:nth-child(10) { grid-row: 5; }
+    .projekt-raster__feld:nth-child(3),
+    .projekt-raster__feld:nth-child(7),
+    .projekt-raster__feld:nth-child(5) { grid-column: 2; }
+    .projekt-raster__feld:nth-child(4),
+    .projekt-raster__feld:nth-child(8),
+    .projekt-raster__feld:nth-child(6) { grid-column: 5; }
+
+    .projekt-raster__feld:nth-child(1),
+    .projekt-raster__feld:nth-child(10) { transform: translateX(-0.75rem); }
+    .projekt-raster__feld:nth-child(2),
+    .projekt-raster__feld:nth-child(9) { transform: translateX(0.75rem); }
+    .projekt-raster__feld:nth-child(5) { transform: translateX(-50%); z-index: 3; }
+    .projekt-raster__feld:nth-child(6) { transform: translateX(50%); z-index: 3; }
+
+    .projekt-raster__feld:nth-child(1):hover,
+    .projekt-raster__feld:nth-child(1):focus-visible,
+    .projekt-raster__feld:nth-child(10):hover,
+    .projekt-raster__feld:nth-child(10):focus-visible {
+        transform: translateX(-0.75rem) scale(1.5);
+        transform-origin: center top;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(2):hover,
+    .projekt-raster__feld:nth-child(2):focus-visible {
+        transform: translateX(0.75rem) scale(1.5);
+        transform-origin: center top;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(3):hover,
+    .projekt-raster__feld:nth-child(3):focus-visible,
+    .projekt-raster__feld:nth-child(7):hover,
+    .projekt-raster__feld:nth-child(7):focus-visible {
+        transform: scale(1.5);
+        transform-origin: left center;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(4):hover,
+    .projekt-raster__feld:nth-child(4):focus-visible,
+    .projekt-raster__feld:nth-child(8):hover,
+    .projekt-raster__feld:nth-child(8):focus-visible {
+        transform: scale(1.5);
+        transform-origin: right center;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(5):hover,
+    .projekt-raster__feld:nth-child(5):focus-visible {
+        transform: translateX(-50%) scale(1.5);
+        transform-origin: left center;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(6):hover,
+    .projekt-raster__feld:nth-child(6):focus-visible {
+        transform: translateX(50%) scale(1.5);
+        transform-origin: right center;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(9):hover,
+    .projekt-raster__feld:nth-child(9):focus-visible {
+        transform: translateX(0.75rem) scale(1.5);
+        transform-origin: center bottom;
+        z-index: 6;
+    }
+
+    .projekt-raster__feld:nth-child(10):hover,
+    .projekt-raster__feld:nth-child(10):focus-visible {
+        transform: translateX(-0.75rem) scale(1.5);
+        transform-origin: center bottom;
+        z-index: 6;
+    }
+}
+
+/* Komponenten: Projektseiten ordnen Text und graue Platzhalter im Raster. */
+.projektseite {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--abstand-layout);
+    row-gap: 2rem;
+    width: min(100% - 2rem, 80rem);
+    margin: 2rem auto;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.projektseite--randbild {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    grid-template-rows: 100vh auto auto;
+    row-gap: 0;
+    margin: 0;
+}
+
+.projektseite__feld {
+    min-width: 0;
+    background-color: var(--farbe-platzhalter);
+}
+
+.projektseite__feld--titelbild {
+    grid-column: 3 / 5;
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 18rem);
+    aspect-ratio: 2 / 3;
+}
+
+.projektseite__bild {
+    display: block;
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.projektseite__bild--rand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: start;
+    width: auto;
+    max-width: 100vw;
+    height: 100vh;
+}
+
+.projektseite--randbild .projektseite__beschreibung--klang {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+    width: min(100% - 2rem, 70rem);
+    max-width: none;
+    margin: 3rem auto 4rem;
+}
+
+.projektseite--randbild .projektseite__beschreibung--klang p {
+    margin-bottom: 0;
+}
+
+.projektseite--randbild .projektseite__galerie {
+    grid-row: 3;
+}
+
+@media (min-width: 64rem) {
+    .projektseite--randbild .projektseite__beschreibung--klang {
+        width: min(100% - 16vw, 70rem);
+        transform: translateX(8vw);
+    }
+}
+
+.projektseite__beschreibung {
+    grid-column: 2 / 6;
+    grid-row: 2;
+    max-width: 36rem;
+    margin: 3rem auto 4rem;
+}
+
+.projektseite__beschreibung h1 {
+    margin-top: 0;
+}
+
+.projektseite__beschreibung p {
+    width: min(100%, 42ch);
+    margin-left: auto;
+    margin-right: 0;
+    font-size: 0.75rem;
+    text-align: justify;
+    text-align-last: left;
+}
+
+.projektseite__titel {
+    display: block;
+    width: 100%;
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.projektseite__titel-oberzeile,
+.projektseite__titel-nebenzeile {
+    display: block;
+}
+
+@media (min-width: 40rem) {
+    .projektseite__titel {
+        font-size: 4rem;
+    }
+}
+
+.projektseite__beschreibung--klang p {
+    text-align: justify;
+    text-align-last: left;
+}
+
+@media (min-width: 64rem) {
+    .projektseite__beschreibung--klang {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        column-gap: 2rem;
+        width: min(100% - 16vw, 70rem);
+        max-width: none;
+        margin: 3rem auto 4rem;
+        grid-column: 1 / -1;
+        transform: translateX(8vw);
+    }
+
+    .projektseite__titel {
+        display: contents;
+        width: auto;
+        font-size: 6.875rem;
+    }
+
+    .projektseite__titel-oberzeile {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        font-size: 6.875rem;
+        line-height: 0.95;
+    }
+
+    .projektseite__titel-nebenzeile {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        margin-left: -1.5rem;
+        font-size: 6.875rem;
+        line-height: 0.95;
+    }
+
+    .projektseite__beschreibung--klang p {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 0;
+    }
+}
+
+.projektseite__galerie {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem var(--abstand-layout);
+    width: calc(100vw - 1rem);
+    justify-self: center;
+}
+
+.projektseite__galerie .projektseite__feld {
+    aspect-ratio: 4 / 3;
+}
+
+.projektseite__galerie .projektseite__feld--collage {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 1;
+}
+
+@media (min-width: 64rem) {
+    .projektseite {
+        row-gap: 3rem;
+    }
+
+    .projektseite__beschreibung {
+        margin-block: 5rem 6rem;
+    }
+}
+
+/* Komponenten: About- und Contact-Seiten platzieren den Text mittig. */
+.infoseite {
+    display: grid;
+    place-items: center;
+    width: min(100% - 2rem, 80rem);
+    min-height: calc(100vh - 4rem);
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.infoseite__inhalt {
+    max-width: 32rem;
+}
+
+.infoseite__inhalt h1 {
+    margin-top: 0;
+}
+
+

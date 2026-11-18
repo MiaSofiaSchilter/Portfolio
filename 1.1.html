@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/.inhalt.css" />
+    <link rel="stylesheet" href="/css/style.css" />
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
@@ -14,31 +14,37 @@
 
 <body>
 
-<header>
- <a href="index.html
-">Work</a>
+<header class="seitenkopf seitenkopf--projekt">
+ <a class="seitenkopf__link" href="index.html">Work</a>
+ <a class="seitenkopf__link" href="about.html">About me</a>
+ <a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
 </header>
-<main>
-    <div class="bild">
+<main class="projektseite">
+    <div class="projektseite__feld projektseite__feld--titelbild" aria-hidden="true"></div>
 
-    </div>
+    <section class="projektseite__beschreibung">
+        <h1>Just Around the Corner</h1>
+        <p>
+            Von der weltbekannten Oxford Street bis zu den kleinen, unscheinbaren Corner Shops Londons. Diese Publikation führt durch 20 verschiedene Corner Shops in ganz London und zeigt, was sich hinter den alltäglichen Begegnungen mit diesen Läden verbirgt. Das Layout orientiert sich am typischen Grundriss eines englischen Corner Shops, dessen vier Wände den gestalterischen Rahmen bilden. Transparentpapier symbolisiert den Tunnelblick, der Seite für Seite zurückgelassen wird, um die einzelnen Shops bewusster wahrzunehmen und richtig eintauchen zu können.
+        </p>
+    </section>
 
-    <h1>
-        Just Around the Corner
-    </h1>
-
-    <p>
-        Von der weltbekannten Oxford Street bis zu den kleinen, unscheinbaren Corner Shops Londons. Diese Publikation führt durch 20 verschiedene Corner Shops in ganz London und zeigt, was sich hinter den alltäglichen Begegnungen mit diesen Läden verbirgt. Das Layout orientiert sich am typischen Grundriss eines englischen Corner Shops, dessen vier Wände den gestalterischen Rahmen bilden. Transparentpapier symbolisiert den Tunnelblick, der Seite für Seite zurückgelassen wird, um die einzelnen Shops bewusster wahrzunehmen und richtig eintauchen zu können.
-    </p>
-
+    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
+        <div class="projektseite__feld" aria-hidden="true"></div>
+        <div class="projektseite__feld" aria-hidden="true"></div>
+        <div class="projektseite__feld" aria-hidden="true"></div>
+        <div class="projektseite__feld" aria-hidden="true"></div>
+        <div class="projektseite__feld" aria-hidden="true"></div>
+        <div class="projektseite__feld" aria-hidden="true"></div>
+        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
+    </section>
 </main>
-<footer>
-    mia.schilter@icloud.com
-
-</footer>
+<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
 </body>
 
 <script src="/js/script.js"></script>
+
+
 
 
 </html>
