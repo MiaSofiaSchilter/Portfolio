@@ -28,11 +28,20 @@
     /* Referenzwert: --edge hat Vorrang, weil der bestehende Header nicht dazu passt. */
     --header-gap: 23px;
     --komposition-breite: 1109px;
-    --komposition-skala: min(1, calc(100vw / var(--komposition-breite)));
-    --scale: min(1, calc((100dvh - 2 * var(--edge)) / 1050px), calc(100vw / 1109px));
+    /* Grundwerte halten die Layouts auch in älteren Safari-Versionen gültig. */
+    --komposition-skala: 1;
+    --scale: 1;
     --abstand-layout: 1rem;
     --innen-seitenrand: 3.125rem;
     --innen-spaltenabstand: 1.875rem;
+}
+
+/* Neuere Browser können die Ansichten zusätzlich proportional verkleinern. */
+@supports (width: calc(100vw / 1109px)) {
+    :root {
+        --komposition-skala: min(1, calc(100vw / var(--komposition-breite)));
+        --scale: min(1, calc((100dvh - 2 * var(--edge)) / 1050px), calc(100vw / 1109px));
+    }
 }
 
 /* Basis: Alle Elemente verwenden ihre ganze berechnete Breite. */
@@ -155,24 +164,24 @@ h1 {
 /* Layout: Die 10 Kacheln behalten ihre Proportionen und passen sich gemeinsam an die Fensterbreite an. */
 .projekt-raster {
     position: relative;
-    width: calc((4 * var(--w) + 3 * var(--gap)) * var(--scale));
-    height: calc(1050px * var(--scale));
+    width: min(1109px, 100vw, calc((100vh - 138px) * 1.05619));
+    aspect-ratio: 1109 / 1050;
     margin: var(--edge) auto 0;
 }
 
 /* Die Links behalten ihre klickbare Fläche; die innere Kachel zeigt den Platzhalter. */
 .projekt-raster__feld {
-    --tile-w: var(--w);
-    --tile-h: var(--h);
-    --ring-x: 0px;
-    --ring-y: 0px;
+    --tile-w: 19.116%;
+    --tile-h: 25.143%;
+    --ring-x: 0%;
+    --ring-y: 0%;
     position: absolute;
     display: block;
-    top: calc(50% - (var(--tile-h) * var(--scale) / 2));
-    left: calc(50% - (var(--tile-w) * var(--scale) / 2));
-    width: calc(var(--tile-w) * var(--scale));
-    height: calc(var(--tile-h) * var(--scale));
-    transform: translate(calc(var(--ring-x) * var(--scale)), calc(var(--ring-y) * var(--scale)));
+    top: calc(50% + var(--ring-y));
+    left: calc(50% + var(--ring-x));
+    width: var(--tile-w);
+    height: var(--tile-h);
+    transform: translate(-50%, -50%);
     transition: none;
     color: inherit;
     text-decoration: none;
@@ -184,7 +193,7 @@ h1 {
     overflow: hidden;
     width: 100%;
     height: 100%;
-    border-radius: calc(10px * var(--scale));
+    border-radius: 10px;
     background-color: #E6E6E6;
     transform-origin: center;
     transition: transform 0.3s ease, filter 0.3s ease;
@@ -196,7 +205,7 @@ h1 {
     height: 100%;
     place-items: center;
     color: #000;
-    font-size: calc(var(--schriftgroesse-pille) * var(--scale));
+    font-size: var(--schriftgroesse-pille);
 }
 
 .projekt-raster__feld:hover,
@@ -226,26 +235,26 @@ h1 {
 }
 
 /* Die mittleren oberen und unteren Paare sind um eine halbe Kachelhöhe versetzt. */
-.projekt-raster__feld:nth-child(1) { --ring-x: -117.5px; --ring-y: -393px; }
-.projekt-raster__feld:nth-child(2) { --ring-x: 117.5px; --ring-y: -393px; }
-.projekt-raster__feld:nth-child(3) { --ring-x: -352.5px; --ring-y: -261px; }
-.projekt-raster__feld:nth-child(4) { --ring-x: 352.5px; --ring-y: -261px; }
+.projekt-raster__feld:nth-child(1) { --ring-x: -10.595%; --ring-y: -37.429%; }
+.projekt-raster__feld:nth-child(2) { --ring-x: 10.595%; --ring-y: -37.429%; }
+.projekt-raster__feld:nth-child(3) { --ring-x: -31.785%; --ring-y: -24.857%; }
+.projekt-raster__feld:nth-child(4) { --ring-x: 31.785%; --ring-y: -24.857%; }
 .projekt-raster__feld:nth-child(5) {
-    --tile-w: var(--w-landscape);
-    --tile-h: var(--h-landscape);
-    --ring-x: -422.5px;
-    --ring-y: 0px;
+    --tile-w: 23.805%;
+    --tile-h: 20.19%;
+    --ring-x: -38.098%;
+    --ring-y: 0%;
 }
 .projekt-raster__feld:nth-child(6) {
-    --tile-w: var(--w-landscape);
-    --tile-h: var(--h-landscape);
-    --ring-x: 422.5px;
-    --ring-y: 0px;
+    --tile-w: 23.805%;
+    --tile-h: 20.19%;
+    --ring-x: 38.098%;
+    --ring-y: 0%;
 }
-.projekt-raster__feld:nth-child(7) { --ring-x: -352.5px; --ring-y: 261px; }
-.projekt-raster__feld:nth-child(8) { --ring-x: 352.5px; --ring-y: 261px; }
-.projekt-raster__feld:nth-child(9) { --ring-x: -117.5px; --ring-y: 393px; }
-.projekt-raster__feld:nth-child(10) { --ring-x: 117.5px; --ring-y: 393px; }
+.projekt-raster__feld:nth-child(7) { --ring-x: -31.785%; --ring-y: 24.857%; }
+.projekt-raster__feld:nth-child(8) { --ring-x: 31.785%; --ring-y: 24.857%; }
+.projekt-raster__feld:nth-child(9) { --ring-x: -10.595%; --ring-y: 37.429%; }
+.projekt-raster__feld:nth-child(10) { --ring-x: 10.595%; --ring-y: 37.429%; }
 
 .projekt-raster__titel {
     position: fixed;
