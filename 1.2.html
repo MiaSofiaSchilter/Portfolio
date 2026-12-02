@@ -5,43 +5,78 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
 </head>
 
 <body>
-  <header class="seitenkopf seitenkopf--projekt">
-<a class="seitenkopf__link" href="index.html">Work</a>
-<a class="seitenkopf__link" href="about.html">About me</a>
-<a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
-<main class="projektseite">
-    <div class="projektseite__feld projektseite__feld--titelbild" aria-hidden="true"></div>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
 
-    <section class="projektseite__beschreibung">
-        <h1>Le Point de vue</h1>
-        <p>
-            Im hektischen Alltag wird die Pariser «Passage des Panoramas» oft nur als Durchgang wahrgenommen. Doch hinter den Schaufenstern und Fassaden verbirgt sich eine ganz eigene Welt. Das Buch eröffnet zwei Perspektiven auf den Ort: die eines Touristen und die einer Ratte, deren Geschichte auf einer düsteren Legende beruht. Unterschiedliche Farbwelten und Routen machen die beiden Blickwinkel sichtbar. So entsteht ein Wechselspiel zwischen Realität und Legende, das aus einem klassischen Stadtführer eine visuelle Reise durch Paris macht.
-        </p>
-    </section>
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:mia.schilter@icloud.com">Contact</a>
+        </nav>
+    </header>
 
-    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
-    </section>
-</main>
-<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
+    <main class="projektseite projektseite--portfolio">
+        <aside class="projektseite__seitenleiste">
+            <section class="projektseite__beschreibung">
+                <div class="projektseite__kategorien projektseite__kategorien--galerie" aria-label="Bildgruppen">
+                    <a class="projektseite__kategorie projektseite__kategorie--aktiv" href="#offset" aria-current="true" data-kategorie="offset">Offset</a>
+                    <a class="projektseite__kategorie" href="#screen-printing" data-kategorie="screen-printing">Screen printing</a>
+                </div>
+                <h1>Lucerne in Color</h1>
+                <p>How many faces does a city have, and how many of them can fit on a postcard? This series showcases Lucerne with its Fasnacht carnival and Kappel Bridge, and doubles as a greeting card, thank-you card, and New Year’s Eve card. The offset-printed cards were created for the FMZ Lucerne and feature bold, vibrant colors. Other cards were produced using screen printing: neon colors, overlays, and halftones make the printing process an integral part of the design. All the cards share a common theme yet are distinctly different from one another.</p>
+            </section>
+            <section class="projektseite__kontakt" aria-label="Persönliche Angaben">
+                <div class="projektseite__kontaktpunkt">
+                    <span>Fachklasse Grafik Luzern</span>
+                    <span>2026</span>
+                </div>
+                <div class="projektseite__kontaktpunkt">
+                    <span>2 weeks</span>
+                </div>
+            </section>
+        </aside>
+        <section class="projektseite__galerie projektseite__galerie--reihen" aria-label="Projektbilder">
+           <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--sprungziel" id="offset" data-kategorie="offset">
+                <img class="projektseite__bild" src="bilder/Prepress/2.webp" alt="Mockup des Master-Projekts A Fan of Sounds." width="1488" height="988" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein" data-kategorie="offset">
+                <img class="projektseite__bild" src="bilder/Prepress/3.webp" width="1488" height="988" />
+            </div>
+             <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein" data-kategorie="offset">
+                <img class="projektseite__bild" src="bilder/Prepress/5.webp" width="1488" height="988" />
+            </div>
+             <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein" data-kategorie="offset">
+                <img class="projektseite__bild" src="bilder/Prepress/4.webp" width="1488" height="988" />
+            </div>
+             <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein" data-kategorie="offset">
+                <img class="projektseite__bild" src="bilder/Prepress/6.webp" width="1488" height="988" />
+            </div>
+           <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--hochkant" data-kategorie="offset">
+                <img class="projektseite__bild" src="bilder/Prepress/Repro2.webp" width="4961" height="7016" loading="lazy" />
+            </div>
+                   <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--hochkant projektseite__galerie-zeile--sprungziel" id="screen-printing" data-kategorie="screen-printing">
+                <img class="projektseite__bild" src="bilder/Prepress/SD3.webp" width="4961" height="7016" loading="lazy" />
+            </div>
+             <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--hochkant" data-kategorie="screen-printing">
+                <img class="projektseite__bild" src="bilder/Prepress/SD4.webp" width="4961" height="7016" loading="lazy" />
+            </div>
+             <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--hochkant" data-kategorie="screen-printing">
+                <img class="projektseite__bild" src="bilder/Prepress/SD5.webp" width="4961" height="7016" loading="lazy" />
+            </div>
+             <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--hochkant" data-kategorie="screen-printing">
+                <img class="projektseite__bild" src="bilder/Prepress/SD8.webp" width="4961" height="7016" loading="lazy" />
+            </div>
+        </section>
+    </main>
 </body>
-
-<script src="/js/script.js"></script>
-
-
-
 </html>

@@ -5,43 +5,55 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
 </head>
 
 <body>
-  <header class="seitenkopf seitenkopf--projekt">
-<a class="seitenkopf__link" href="index.html">Work</a>
-<a class="seitenkopf__link" href="about.html">About me</a>
-<a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
-<main class="projektseite">
-    <div class="projektseite__feld projektseite__feld--titelbild" aria-hidden="true"></div>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
 
-    <section class="projektseite__beschreibung">
-        <h1>Just Around the Corner</h1>
-        <p>
-            Von der weltbekannten Oxford Street bis zu den kleinen, unscheinbaren Corner Shops Londons. Diese Publikation führt durch 20 verschiedene Corner Shops in ganz London und zeigt, was sich hinter den alltäglichen Begegnungen mit diesen Läden verbirgt. Das Layout orientiert sich am typischen Grundriss eines englischen Corner Shops, dessen vier Wände den gestalterischen Rahmen bilden. Transparentpapier symbolisiert den Tunnelblick, der Seite für Seite zurückgelassen wird, um die einzelnen Shops bewusster wahrzunehmen und richtig eintauchen zu können.
-        </p>
-    </section>
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:mia.schilter@icloud.com">Contact</a>
+        </nav>
+    </header>
 
-    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
-    </section>
-</main>
-<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
+    <main class="projektseite projektseite--portfolio">
+        <aside class="projektseite__seitenleiste">
+            <section class="projektseite__beschreibung">
+                <div class="projektseite__kategorien" aria-label="Bildgruppen">
+                    <span class="projektseite__kategorie projektseite__kategorie--aktiv" aria-current="true">Process &amp; Sketches</span>
+                    <span class="projektseite__kategorie">Final product</span>
+                </div>
+                <h1>Le Point de vue</h1>
+                <p>In the hustle and bustle of everyday life, Paris’s “Passage des Panoramas” is often seen merely as a passageway. Yet behind the storefronts and facades lies a world all its own. The book offers two perspectives on the location: that of a tourist and that of a rat, whose story is based on a dark legend. Different color schemes and routes bring these two perspectives to life. This creates an interplay between reality and legend, transforming a classic city guide into a visual journey through Paris.</p>
+            </section>
+            <section class="projektseite__kontakt" aria-label="Persönliche Angaben">
+                <div class="projektseite__kontaktpunkt">
+                    <span>Fachklasse Grafik Luzern</span>
+                    <span>2026</span>
+                </div>
+                <div class="projektseite__kontaktpunkt">
+                    <span>6 weeks</span>
+                </div>
+            </section>
+        </aside>
+        <section class="projektseite__galerie" aria-label="Projektbilder">
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+        </section>
+    </main>
 </body>
-
-<script src="/js/script.js"></script>
-
-
-
 </html>

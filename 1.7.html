@@ -5,43 +5,86 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+	   <script src="js/main.js" defer></script>
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
 </head>
 
 <body>
-    <header class="seitenkopf seitenkopf--projekt">
-<a class="seitenkopf__link" href="index.html">Work</a>
-<a class="seitenkopf__link" href="about.html">About me</a>
-<a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
-<main class="projektseite">
-    <div class="projektseite__feld projektseite__feld--titelbild" aria-hidden="true"></div>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
 
-    <section class="projektseite__beschreibung">
-        <h1>Just Around the Corner</h1>
-        <p>
-            Von der weltbekannten Oxford Street bis zu den kleinen, unscheinbaren Corner Shops Londons. Diese Publikation führt durch 20 verschiedene Corner Shops in ganz London und zeigt, was sich hinter den alltäglichen Begegnungen mit diesen Läden verbirgt. Das Layout orientiert sich am typischen Grundriss eines englischen Corner Shops, dessen vier Wände den gestalterischen Rahmen bilden. Transparentpapier symbolisiert den Tunnelblick, der Seite für Seite zurückgelassen wird, um die einzelnen Shops bewusster wahrzunehmen und richtig eintauchen zu können.
-        </p>
-    </section>
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:mia.schilter@icloud.com">Contact</a>
+        </nav>
+    </header>
 
-    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
-    </section>
-</main>
-<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
+    <main class="projektseite projektseite--portfolio">
+        <aside class="projektseite__seitenleiste">
+            <section class="projektseite__beschreibung">
+                <div class="projektseite__kategorien projektseite__kategorien--galerie" aria-label="Galeriebereiche">
+                    <a class="projektseite__kategorie projektseite__kategorie--aktiv" href="#photography" aria-current="true" data-kategorie="photography">photography</a>
+                    <a class="projektseite__kategorie" href="#poster" data-kategorie="poster">poster</a>
+                    <a class="projektseite__kategorie" href="#animation" data-kategorie="animation">animation</a>
+                    <a class="projektseite__kategorie" href="#magazine" data-kategorie="magazine">magazine</a>
+                </div>
+                <h1>Not Every Summit Counts</h1>
+                <p>Snow appears calm and untouched, yet danger often lies hidden. Many winter sports enthusiasts overestimate their abilities and rely too heavily on their equipment. My photo series shows mountain rescue equipment left behind in the snow and illustrates how quickly an emergency can arise. The contrast between the white snowy landscape and the bold colors of the equipment creates a quiet, haunting atmosphere. Together with the poster, the series encourages people to take risks seriously and to realistically assess their own abilities.</p>
+            </section>
+            <section class="projektseite__kontakt" aria-label="Persönliche Angaben">
+                <div class="projektseite__kontaktpunkt">
+                    <span>Fachklasse Grafik Luzern</span>
+                    <span>2026</span>
+                </div>
+                <div class="projektseite__kontaktpunkt">
+                    <span>8 weeks</span>
+                </div>
+            </section>
+        </aside>
+        <section class="projektseite__galerie projektseite__galerie--reihen" aria-label="Bilder und Animation zum Projekt">
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--drei projektseite__galerie-zeile--sprungziel" id="photography" data-kategorie="photography">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/BWF2.webp" alt="Schwarze Handschuhe und ein gelbes Lawinensuchgerät im Schnee." width="1653" height="2480" />
+                <img class="projektseite__bild" src="bilder/Blickwechsel/BWF6.webp" alt="Bergrettungsrucksack mit Schaufel, Sonde und Seil im Schnee." width="1653" height="2480" />
+                <img class="projektseite__bild" src="bilder/Blickwechsel/BWF3.webp" alt="Dunkle Bergsportausrüstung, teilweise mit Schnee bedeckt." width="1653" height="2480" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--drei" data-kategorie="photography">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/BWF4.webp" alt="Blauer Rucksack mit Schaufel und Seil auf weissem Schnee." width="1653" height="2480" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/Blickwechsel/BWF5.webp" alt="Blauer Bergrettungsrucksack mit Ausrüstung, aufgehängt zwischen Seilen." width="1653" height="2480" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/Blickwechsel/BWF1.webp" alt="Der Schriftzug «Nicht jeder Gipfel zählt» ist in den Schnee geprägt." width="1653" height="2480" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--sprungziel" id="poster" data-kategorie="poster">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/1Mockup2.webp" alt="Querformat-Mockup eines Plakats in einem öffentlichen Aushangrahmen." width="4000" height="3000" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--zwei" data-kategorie="poster">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/Plakatzoom.webp" alt="Vier Snowboarderinnen und Snowboarder in blauen Schneespuren, vergrössert dargestellt." width="1640" height="2360" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/Blickwechsel/Poster.webp" alt="Plakat mit vier klein angeordneten Snowboarderinnen und Snowboardern auf weissem Grund." width="3508" height="4961" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--hochkant projektseite__galerie-zeile--sprungziel" id="animation" data-kategorie="animation">
+                <video class="projektseite__bild projektseite__bild--animation" autoplay muted loop preload="metadata" playsinline width="1360" height="1922" aria-label="Animation zum Projekt Blickwechsel">
+                    <source src="bilder/Blickwechsel/AnimationMia.MP4" type="video/mp4" />
+                    Dein Browser unterstützt dieses Video nicht.
+                </video>
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--sprungziel" id="magazine" data-kategorie="magazine">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/blickwechselzeitung0.webp" alt="Person mit einer Zeitung vor dem Gesicht; darauf stehen die Zahlen 265, 56 und 150." width="3000" height="2000" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein" data-kategorie="magazine">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/blickwechselzeitung2.webp" alt="Zeitungsseite mit einer Snowboarderin oder einem Snowboarder in blauem Rasterdruck." width="8267" height="5905" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--zwei" data-kategorie="magazine">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/blickwechselzeitung4.webp" alt="Zeitungsseite mit einer Snowboarderin oder einem Snowboarder in geschwungenen blauen Formen." width="4134" height="5905" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/Blickwechsel/blickwechselzeitung3.webp" alt="Zeitungsseite mit einer Snowboarderin oder einem Snowboarder auf einer blauen Schneewelle." width="4134" height="5905" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein" data-kategorie="magazine">
+                <img class="projektseite__bild" src="bilder/Blickwechsel/blickwechselzeitung1.webp" alt="Zeitungsseite auf schwarzem Grund mit den Zahlen 265, 56 und 150 sowie gepunkteten Schneespuren." width="8268" height="5903" loading="lazy" />
+            </div>
+        </section>
+    </main>
 </body>
-
-<script src="/js/script.js"></script>
-
-
-
 </html>

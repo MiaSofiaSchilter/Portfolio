@@ -5,43 +5,70 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
 </head>
 
 <body>
-   <header class="seitenkopf seitenkopf--projekt">
-<a class="seitenkopf__link" href="index.html">Work</a>
-<a class="seitenkopf__link" href="about.html">About me</a>
-<a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
-<main class="projektseite">
-    <div class="projektseite__feld projektseite__feld--titelbild" aria-hidden="true"></div>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
 
-    <section class="projektseite__beschreibung">
-        <h1>Just Around the Corner</h1>
-        <p>
-            Von der weltbekannten Oxford Street bis zu den kleinen, unscheinbaren Corner Shops Londons. Diese Publikation führt durch 20 verschiedene Corner Shops in ganz London und zeigt, was sich hinter den alltäglichen Begegnungen mit diesen Läden verbirgt. Das Layout orientiert sich am typischen Grundriss eines englischen Corner Shops, dessen vier Wände den gestalterischen Rahmen bilden. Transparentpapier symbolisiert den Tunnelblick, der Seite für Seite zurückgelassen wird, um die einzelnen Shops bewusster wahrzunehmen und richtig eintauchen zu können.
-        </p>
-    </section>
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:mia.schilter@icloud.com">Contact</a>
+        </nav>
+    </header>
 
-    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
-    </section>
-</main>
-<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
+    <main class="projektseite projektseite--portfolio">
+        <aside class="projektseite__seitenleiste">
+            <section class="projektseite__beschreibung">
+                <div class="projektseite__kategorien" aria-label="Bildgruppen">
+                    <span class="projektseite__kategorie projektseite__kategorie--aktiv" aria-current="true">Final product</span>
+                    <span class="projektseite__kategorie">Letterpress printing</span>
+                </div>
+                <h1>Typeface Families</h1>
+                <p>How can a typeface family be brought to life without simply listing its members? This booklet focuses on Helvetica, Univers, and Frutiger—three classics of Swiss typography—and their many styles. Striking, superimposed capital letters in black and red showcase the diversity of these families across four pages. The letterpress printing on the dust jacket contrasts with the finely set lettering. The result is a booklet that doesn’t explain typeface families but rather brings them to life visually and reveals just how much expressiveness they hold.
+
+Translated with DeepL.com (free version)</p>
+            </section>
+            <section class="projektseite__kontakt" aria-label="Persönliche Angaben">
+                <div class="projektseite__kontaktpunkt">
+                    <span>Fachklasse Grafik Luzern</span>
+                    <span>2026</span>
+                </div>
+                <div class="projektseite__kontaktpunkt">
+                    <span>3 weeks</span>
+                </div>
+            </section>
+        </aside>
+        <section class="projektseite__galerie projektseite__galerie--reihen" aria-label="Bilder des Typozine-Projekts">
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild" src="bilder/typozine/1.2..webp" alt="Querformatige Ansicht des Typozine-Projekts." width="1417" height="992" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild" src="bilder/typozine/1.webp" alt="WebP-Version der Fotografie des Typozine-Projekts, Ansicht 1." width="996" height="664" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild" src="bilder/typozine/2.webp" alt="WebP-Version der Fotografie des Typozine-Projekts, Ansicht 2." width="996" height="664" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild" src="bilder/typozine/3.webp" alt="WebP-Version der Fotografie des Typozine-Projekts, Ansicht 3." width="996" height="664" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild" src="bilder/typozine/cover.webp" alt="WebP-Ansicht des Typozine-Covers." width="1748" height="1165" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein projektseite__galerie-zeile--bildwechsel projektseite__galerie-zeile--sprungziel" id="final-product">
+                <img class="projektseite__bild" src="bilder/typozine/1%20Kopie.webp" alt="Typozine-Aufnahme 1." width="3543" height="2362" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/typozine/2%20Kopie.webp" alt="Typozine-Aufnahme 2." width="3543" height="2362" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/typozine/3%20Kopie.webp" alt="Typozine-Aufnahme 3." width="3543" height="2362" loading="lazy" />
+            </div>
+        </section>
+    </main>
 </body>
-
-<script src="/js/script.js"></script>
-
-
-
 </html>

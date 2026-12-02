@@ -6,3 +6,9 @@ h1 {
     font-family: var(--schrift-familie-ueberschrift);
     font-size: var(--schriftgroesse-ueberschrift);
 }
+
+@font-face {
+    font-family: 'schriftname';
+    src: url('schriftdatei.woff2') format('woff2');
+    font-weight: 400;
+}

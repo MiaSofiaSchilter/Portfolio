@@ -5,43 +5,55 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
-    <script src="/js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
 </head>
 
 <body>
-   <header class="seitenkopf seitenkopf--projekt seitenkopf--randbild">
-<a class="seitenkopf__link" href="index.html">Work</a>
-<a class="seitenkopf__link" href="about.html">About me</a>
-<a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
-<main class="projektseite projektseite--randbild">
-    <img class="projektseite__bild projektseite__bild--rand" src="bilder/a.webp" alt="Hände halten ein Plakat mit dreidimensionalen Buchstaben für das Masterabschlusskonzert der Hochschule Luzern" width="1180" height="1352">
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
 
-    <section class="projektseite__beschreibung projektseite__beschreibung--klang">
-        <h1 class="projektseite__titel"><span class="projektseite__titel-oberzeile">Aufgefächert im</span><span class="projektseite__titel-nebenzeile">Klang</span></h1>
-        <p>
-            Jazz – Klavier, Schlagzeug, Kontrabass und Saxophon. Die Vielfalt an Instrumenten und Klängen bildet die Grundlage für das Plakat zum Masterabschluss der Hochschule Luzern. Diese Vielschichtigkeit wird durch mehrere aneinandergereihten Buchstaben dargestellt, die sich zu einer fächerartigen Form entfalten und zugleich an eine Handorgel erinnern. Die Farbgebung greift die lebendige und gesellige Atmosphäre der Jazzmusik auf und verleiht der Komposition zusätzliche Lebendigkeit. Von analoger Handarbeit ausgehend, wurde die Gestaltung digital weiterentwickelt und verfeinert.
-        </p>
-    </section>
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:mia.schilter@icloud.com">Contact</a>
+        </nav>
+    </header>
 
-    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
-    </section>
-</main>
-<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
-<label class="hintergrundwahl" for="hintergrundfarbe">
-    Hintergrund
-    <input class="hintergrundwahl__farbe" id="hintergrundfarbe" type="color" value="#ffffff" aria-label="Hintergrundfarbe auswählen">
-</label>
+    <main class="projektseite projektseite--portfolio">
+        <aside class="projektseite__seitenleiste">
+            <section class="projektseite__beschreibung">
+                <div class="projektseite__kategorien" aria-label="Bildgruppen">
+                    <span class="projektseite__kategorie projektseite__kategorie--aktiv" aria-current="true">Process &amp; Sketches</span>
+                    <span class="projektseite__kategorie">Final product</span>
+                </div>
+                <h1>On the Road in Emmenbrücke</h1>
+                <p>How can a place be captured without merely depicting it? This booklet follows the B2 bus route through Emmenbrücke, connecting Gerliswilstrasse, Sonnenplatz, and the church grounds. These are everyday places that people pass by daily yet hardly notice. Each stop has its own color; the route traces the streets or squares. Sketched encounters depict people on the move, while a poem captures the atmosphere of the place. In this way, the bus ride becomes a personal map of the town.</p>
+            </section>
+            <section class="projektseite__kontakt" aria-label="Persönliche Angaben">
+                <div class="projektseite__kontaktpunkt">
+                    <span>Fachklasse Grafik Luzern</span>
+                    <span>2026</span>
+                </div>
+                <div class="projektseite__kontaktpunkt">
+                    <span>2 weeks</span>
+                </div>
+            </section>
+        </aside>
+        <section class="projektseite__galerie" aria-label="Projektbilder">
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+            <div class="projektseite__feld" aria-hidden="true"></div>
+        </section>
+    </main>
 </body>
 </html>

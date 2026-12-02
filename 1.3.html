@@ -5,43 +5,78 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
 
     <title>Mia</title>
     <meta name="description" content="Portfolio von Mia Schilter, Luzern" />
 </head>
 
 <body>
- <header class="seitenkopf seitenkopf--projekt">
-<a class="seitenkopf__link" href="index.html">Work</a>
-<a class="seitenkopf__link" href="about.html">About me</a>
-<a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
-<main class="projektseite">
-    <div class="projektseite__feld projektseite__feld--titelbild" aria-hidden="true"></div>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
 
-    <section class="projektseite__beschreibung">
-        <h1>Nicht jeder Gipfel zählt</h1>
-        <p>
-            Schnee wirkt ruhig und unberührt, doch die Gefahr bleibt oft verborgen. Viele Wintersportler überschätzen ihre Fähigkeiten und verlassen sich zu sehr auf ihre Ausrüstung. Meine Fotoserie zeigt zurückgelassene Bergrettungsausrüstung im Schnee und macht sichtbar, wie schnell ein Ernstfall entstehen kann. Der Kontrast zwischen der weissen Schneefläche und den kräftigen Farben der Ausrüstung erzeugt eine stille, eindringliche Atmosphäre. Zusammen mit dem Plakat regt die Serie dazu an, Risiken ernst zu nehmen und die eigenen Fähigkeiten realistisch einzuschätzen.
-        </p>
-    </section>
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:mia.schilter@icloud.com">Contact</a>
+        </nav>
+    </header>
 
-    <section class="projektseite__galerie" aria-label="Platzhalter für Projektbilder">
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld" aria-hidden="true"></div>
-        <div class="projektseite__feld projektseite__feld--collage" aria-hidden="true"></div>
-    </section>
-</main>
-<footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
+    <main class="projektseite projektseite--portfolio">
+        <aside class="projektseite__seitenleiste">
+            <section class="projektseite__beschreibung">
+                <div class="projektseite__kategorien" aria-label="Bildgruppen">
+                    <span class="projektseite__kategorie projektseite__kategorie--aktiv" aria-current="true">technical illustration</span>
+                    <span class="projektseite__kategorie">deconstruction</span>
+                    <span class="projektseite__kategorie">font design</span>
+                </div>
+                <h1>Built to Break</h1>
+                <p>An Instax camera serves as the starting point for the project. Its form was first captured in an illustrative manner and then deconstructed into its individual parts. From these, the experimental typeface “Timber”—inspired by the song of the same name—was created. Its blocky, solid design language gives it a monumental character and makes it particularly well-suited for eye-catching applications. As a three-dimensional cardboard model, the typeface is assembled into a column in a photo series and staged against a black background as it disintegrates. The project is complemented by an album cover.</p>
+            </section>
+            <section class="projektseite__kontakt" aria-label="Persönliche Angaben">
+                <div class="projektseite__kontaktpunkt">
+                    <span>Fachklasse Grafik Luzern</span>
+                    <span>2026</span>
+                </div>
+                <div class="projektseite__kontaktpunkt">
+                    <span>10 weeks</span>
+                </div>
+            </section>
+        </aside>
+        <section class="projektseite__galerie projektseite__galerie--reihen" aria-label="Bilder des Projekts Built to Break">
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild" src="bilder/Built%20to%20break/alleseitenkamera.webp" alt="Allseitenansicht der Kamera im Projekt Built to Break." width="3429" height="4861" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--zwei projektseite__galerie-zeile--spaltenabstand">
+                <img class="projektseite__bild" src="bilder/Built%20to%20break/kamera2.webp" alt="Zweite Kameraansicht im Projekt Built to Break." width="2359" height="2927" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/Built%20to%20break/dekonsturktion2.webp" alt="Zweite Dekonstruktionsansicht im Projekt Built to Break." width="2439" height="3442" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--zwei projektseite__galerie-zeile--spaltenabstand">
+                <img class="projektseite__bild" src="bilder/Built%20to%20break/dekonstruktion.webp" alt="Dekonstruktion der Kamera im Projekt Built to Break." width="2480" height="3507" loading="lazy" />
+                <img class="projektseite__bild" src="bilder/Built%20to%20break/fontversuch.webp" alt="Fontversuch für das Projekt Built to Break." width="2480" height="3470" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild projektseite__bild--querformat" src="bilder/Built%20to%20break/4.webp" alt="Querformatige Ansicht 4 des Projekts Built to Break." width="2008" height="1404" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild projektseite__bild--querformat" src="bilder/Built%20to%20break/2.webp" alt="Querformatige Ansicht 2 des Projekts Built to Break." width="3023" height="2124" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild projektseite__bild--querformat projektseite__bild--querformat-unten" src="bilder/Built%20to%20break/3.webp" alt="Querformatige Ansicht 3 des Projekts Built to Break." width="2885" height="2490" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild projektseite__bild--querformat projektseite__bild--querformat-unten" src="bilder/Built%20to%20break/1.2.webp" alt="Querformatige Ansicht 1.2 des Projekts Built to Break." width="2008" height="1404" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild projektseite__bild--querformat" src="bilder/Built%20to%20break/1.webp" alt="Querformatige Ansicht 1 des Projekts Built to Break." width="2480" height="1748" loading="lazy" />
+            </div>
+            <div class="projektseite__galerie-zeile projektseite__galerie-zeile--ein">
+                <img class="projektseite__bild projektseite__bild--querformat" src="bilder/Built%20to%20break/1.3.webp" alt="Querformatige Ansicht 1.3 des Projekts Built to Break." width="1366" height="998" loading="lazy" />
+            </div>
+        </section>
+    </main>
 </body>
-
-<script src="/js/script.js"></script>
-
-
-
 </html>

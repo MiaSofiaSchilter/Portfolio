@@ -5,16 +5,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/css/style.css" />
+    <script src="js/main.js" defer></script>
     <title>Contact – Mia</title>
     <meta name="description" content="Kontakt zu Mia Schilter" />
 </head>
 
 <body>
-    <header class="seitenkopf seitenkopf--projekt">
-        <a class="seitenkopf__link" href="index.html">Work</a>
-        <a class="seitenkopf__link" href="about.html">About me</a>
-        <a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
+
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
+        </nav>
+    </header>
 
     <main class="infoseite">
         <section class="infoseite__inhalt">
@@ -23,7 +30,6 @@
         </section>
     </main>
 
-    <footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
 </body>
 
 </html>

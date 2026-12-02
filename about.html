@@ -4,26 +4,36 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
     <title>About me – Mia</title>
     <meta name="description" content="Über Mia Schilter" />
 </head>
 
 <body>
-    <header class="seitenkopf seitenkopf--projekt">
-        <a class="seitenkopf__link" href="index.html">Work</a>
-        <a class="seitenkopf__link" href="about.html">About me</a>
-        <a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
-</header>
+    <div class="ladeanzeige">
+        <span class="seitenkopf__link ladeanzeige__feld" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-live="polite">0%</span>
+    </div>
+
+    <header class="seitenkopf seitenkopf--fixiert">
+        <nav class="seitenkopf__navigation" aria-label="Hauptnavigation">
+            <a class="seitenkopf__link" href="index.html">Work</a>
+            <a class="seitenkopf__link" href="about.html">About me</a>
+            <a class="seitenkopf__link" href="mailto:MiaSofia_Schilter@sluz.ch">Contact</a>
+        </nav>
+    </header>
 
     <main class="infoseite">
-        <section class="infoseite__inhalt">
+        <section class="infoseite__inhalt infoseite__inhalt--about">
             <h1>About me</h1>
-            <p>Hier kommt später ein kurzer Text über mich.</p>
+            <p><img class="infoseite__bild" src="bilder/Me/me.webp" alt="Mia Schilter steht in einem schwarzen Mantel vor bunten Farbflächen." width="5032" height="8048" />
+                I think in images, play with shapes, and enjoy discovering new ways to visually bring ideas to life. I’m particularly fascinated by the interplay of typography, color, and composition, as well as the possibility of using them to create my own visual worlds.
+My name is Mia Sofia Schilter, and I’m currently in my fifth semester at the FMZ Graphic Design Program in Lucerne. My design interests range from poster design and branding to editorial design and illustration. I enjoy experimenting with different styles, developing playful approaches, and exploring new creative possibilities.
+I’m curious, open to new ideas, and enjoy constantly developing my skills. Whether working independently or as part of a team, I love contributing my own ideas and am eager to dive into new projects. It’s important to me to create designs that aren’t just visually compelling, but also stand out, surprise, and leave a lasting impression.
+</p>
         </section>
     </main>
 
-    <footer class="seitenfuss"><a class="seitenfuss__link" href="tel:+41764940751">+41 76 494 07 51</a><span class="seitenfuss__text">Fachklasse Grafik Luzern</span><span class="seitenfuss__text">Instagram</span></footer>
 </body>
 
 </html>
