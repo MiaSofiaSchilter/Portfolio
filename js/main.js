@@ -111,6 +111,41 @@ function ladeanzeigeStarten() {
 
 ladeanzeigeStarten();
 
+// Safari startet stumme Videos erst, wenn sie sichtbar sind; darum lösen wir den Start dort nochmals aus.
+document.querySelectorAll("video[autoplay]").forEach((video) => {
+    // Die Eigenschaften sind zusätzlich zum HTML-Attribut gesetzt, bevor play() aufgerufen wird.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    function videoStarten() {
+        if (video.paused) {
+            const startVersprechen = video.play();
+
+            // Safari kann Autoplay in den Website-Einstellungen blockieren.
+            if (startVersprechen) {
+                startVersprechen.catch(() => {});
+            }
+        }
+    }
+
+    if ("IntersectionObserver" in window) {
+        const sichtbarkeitBeobachten = new IntersectionObserver((eintraege, beobachter) => {
+            eintraege.forEach((eintrag) => {
+                if (eintrag.isIntersecting) {
+                    videoStarten();
+                    beobachter.unobserve(video);
+                }
+            });
+        });
+
+        sichtbarkeitBeobachten.observe(video);
+    } else {
+        videoStarten();
+    }
+});
+
 // Das Titelfeld folgt dem Mauszeiger und zeigt den Titel des Projektlinks.
 const titelFeld = document.querySelector(".projekt-raster__titel");
 const projektFelder = document.querySelectorAll(".projekt-raster__feld[data-titel]");
