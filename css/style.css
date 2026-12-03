@@ -28,6 +28,8 @@
     /* Referenzwert: --edge hat Vorrang, weil der bestehende Header nicht dazu passt. */
     --header-gap: 23px;
     --komposition-breite: 1109px;
+    /* Einheitlicher Abstand zwischen den Textgruppen auf allen Projektseiten. */
+    --raster-abstand: var(--gap);
     /* Grundwerte halten die Layouts auch in älteren Safari-Versionen gültig. */
     --komposition-skala: 1;
     --scale: 1;
@@ -199,6 +201,10 @@ h1 {
     transition: transform 0.3s ease, filter 0.3s ease;
 }
 
+.tile--grau {
+    background-color: var(--farbe-rasterlinie);
+}
+
 .tile__nummer {
     display: grid;
     width: 100%;
@@ -228,6 +234,17 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Diese Kachel zeigt das ganze Wort, statt die Bildränder abzuschneiden. */
+.projekt-raster__bild--ganz {
+    object-fit: contain;
+}
+
+.projekt-raster__bild--oben {
+    object-position: center 5%;
+    transform: translateX(1.5%) scale(1.03);
+    transform-origin: center top;
 }
 
 .projekt-raster__feld:nth-child(4) .projekt-raster__bild {
@@ -669,21 +686,27 @@ h1 {
     flex-direction: column;
     justify-content: flex-start;
     min-width: 0;
-    height: calc(100vh - 5.7rem);
-    padding: 0 0 1rem;
+    height: calc(100vh - 5.7rem - 2rem);
+    padding: 0;
+    gap: var(--raster-abstand);
 }
 
 .projektseite--portfolio .projektseite__beschreibung {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--raster-abstand);
     width: auto;
     max-width: none;
     margin: 0;
-    padding-top: 43vh;
+    padding-top: 0;
 }
 
 .projektseite--portfolio .projektseite__beschreibung h1 {
     display: block;
     max-width: 100%;
-    margin: 0 0 1.875rem;
+    margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -699,7 +722,14 @@ h1 {
     display: grid;
     justify-items: start;
     gap: 0.3rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 0;
+}
+
+/* Die Kategorien bleiben gleich gross und fliessen bei Platzmangel in die nächste Zeile. */
+.projektseite__kategorien--umbruch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
 }
 
 .projektseite__kategorie {
@@ -756,7 +786,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: end;
-    margin-top: 1.875rem;
+    margin-top: 0;
     gap: 2.5rem 2rem;
     font-size: var(--schriftgroesse-text);
     line-height: 1.5;
@@ -781,7 +811,8 @@ h1 {
     align-content: start;
     gap: 1.5rem;
     width: auto;
-    padding: 0 0 2rem;
+    /* Das Jahr steht eine Zeile unter der Ausrichtungskante der letzten Bildkante. */
+    padding: 0 0 1.3125rem;
     justify-self: stretch;
 }
 
@@ -830,9 +861,12 @@ h1 {
         height: auto;
         min-height: 0;
         padding: 0 1.25rem 2.5rem;
+        gap: 0;
     }
 
     .projektseite--portfolio .projektseite__beschreibung {
+        justify-content: flex-start;
+        gap: 0;
         margin: 0 0 2.5rem;
         padding-top: 0;
     }
@@ -847,6 +881,7 @@ h1 {
     }
 
     .projektseite__kontakt {
+        margin-top: 0;
         gap: 1.5rem 1rem;
         font-size: var(--schriftgroesse-text);
     }
@@ -918,12 +953,51 @@ h1 {
 
 /* Das Vorprojekt behält das Seitenverhältnis des ursprünglichen Bildes 2.webp. */
 .projektseite__galerie-zeile--buchwechsel {
+    position: relative;
     aspect-ratio: 1417 / 992;
+    overflow: hidden;
 }
 
 /* Die Bilderfolge in 1.2 behält das Seitenverhältnis der übrigen Galeriezeilen. */
 .projektseite__galerie-zeile--bildfolge {
     aspect-ratio: 1488 / 988;
+}
+
+/* Diese sieben London-Bilder wechseln im Sekundentakt in einem Querformatfeld. */
+.projektseite__galerie-zeile--bildfolge-sieben {
+    position: relative;
+    aspect-ratio: 1488 / 988;
+    overflow: hidden;
+}
+
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation-name: london-bildfolge;
+    animation-duration: 7s;
+    animation-timing-function: steps(1, end);
+    animation-iteration-count: infinite;
+}
+
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(1) { animation-delay: 0s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(2) { animation-delay: 0.5s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(3) { animation-delay: 1s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(4) { animation-delay: 1.5s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(5) { animation-delay: 2s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(6) { animation-delay: 2.5s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(7) { animation-delay: 3s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(8) { animation-delay: 3.5s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(9) { animation-delay: 4s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(10) { animation-delay: 4.5s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(11) { animation-delay: 5s; }
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild:nth-child(12) { animation-delay: 5.5s; }
+
+.projektseite__galerie-zeile--bildfolge-sieben > .projektseite__bild {
+    animation-duration: 6s;
 }
 
 .projektseite__galerie-zeile--bildwechsel > .projektseite__bild {
@@ -983,33 +1057,63 @@ h1 {
     }
 }
 
-/* Das Vorprojekt zeigt jede Buchseite eine Sekunde; die letzten zwei bilden ein Paar. */
+/* Das Vorprojekt wechselt zwischen fünf Bildern im selben Querformatfeld. */
 .projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(n) {
     animation-name: vorprojekt-seitenwechsel;
-    animation-duration: 6s;
+    animation-duration: 5s;
+    animation-timing-function: steps(1, end);
+    animation-iteration-count: infinite;
+    opacity: 0;
     object-fit: contain;
 }
 
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(1) { animation-delay: 0s; transform: none; }
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(2) { animation-delay: 1s; }
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(3) { animation-delay: 2s; }
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(4) { animation-delay: 3s; }
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(5) { animation-delay: 4s; }
-
-/* Beide Hochformatseiten teilen sich dieselbe Sekunde und erscheinen nebeneinander. */
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(6),
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(7) {
-    width: 50%;
-    object-fit: contain;
-    animation-delay: 5s;
+.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:first-child {
+    animation-delay: 0s;
+    transform: none;
 }
 
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(6) {
-    right: auto;
+.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(2) {
+    animation-delay: 1s;
 }
 
-.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(7) {
-    left: auto;
+.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(3) {
+    animation-delay: 2s;
+}
+
+.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(4) {
+    animation-delay: 3s;
+}
+
+.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(5) {
+    animation-delay: 4s;
+}
+
+.projektseite__galerie-zeile--buchwechsel > .projektseite__bild:nth-child(n) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Jedes Bild bleibt eine Sekunde sichtbar und danach wird das nächste eingeblendet. */
+@keyframes vorprojekt-seitenwechsel {
+    0%, 19.999% {
+        opacity: 1;
+    }
+
+    20%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes london-bildfolge {
+    0%, 16.665% {
+        opacity: 1;
+    }
+
+    16.666%, 100% {
+        opacity: 0;
+    }
 }
 
 /* Jedes Bild der Prepress-Bilderfolge bleibt eine Sekunde sichtbar. */
@@ -1049,22 +1153,84 @@ h1 {
     transform: translateX(-50%);
 }
 
+.projektseite__bild--enthalten {
+    aspect-ratio: 1488 / 988;
+    object-fit: contain;
+    object-position: center;
+}
+
+.projektseite--portfolio .projektseite__galerie .projektseite__feld--bild {
+    position: relative;
+    aspect-ratio: 1488 / 988;
+    overflow: hidden;
+    border-radius: calc(10px * var(--scale));
+    background-color: rgba(0, 0, 0, 0.1);
+    isolation: isolate;
+}
+
+.projektseite--portfolio .projektseite__galerie .projektseite__feld--buchseite {
+    aspect-ratio: 1748 / 2480;
+}
+
+.projektseite--portfolio .projektseite__galerie .projektseite__feld--bild > .projektseite__bild {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    mix-blend-mode: multiply;
+}
+
+/* Paris zeigt jedes der 22 Bilder 0,75 Sekunden lang im Format der Galerie. */
+.projektseite__galerie-zeile--bildfolge-lang {
+    aspect-ratio: 1488 / 988;
+}
+
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(n) {
+    animation-name: paris-bildfolge-lang;
+    animation-duration: 16.5s;
+    transform: none;
+}
+
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(1) { animation-delay: 0s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(2) { animation-delay: 0.75s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(3) { animation-delay: 1.5s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(4) { animation-delay: 2.25s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(5) { animation-delay: 3s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(6) { animation-delay: 3.75s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(7) { animation-delay: 4.5s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(8) { animation-delay: 5.25s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(9) { animation-delay: 6s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(10) { animation-delay: 6.75s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(11) { animation-delay: 7.5s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(12) { animation-delay: 8.25s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(13) { animation-delay: 9s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(14) { animation-delay: 9.75s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(15) { animation-delay: 10.5s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(16) { animation-delay: 11.25s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(17) { animation-delay: 12s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(18) { animation-delay: 12.75s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(19) { animation-delay: 13.5s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(20) { animation-delay: 14.25s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(21) { animation-delay: 15s; }
+.projektseite__galerie-zeile--bildfolge-lang > .projektseite__bild:nth-child(22) { animation-delay: 15.75s; }
+
+@keyframes paris-bildfolge-lang {
+    0%, 4.545% {
+        opacity: 1;
+    }
+
+    4.546%, 100% {
+        opacity: 0;
+    }
+}
+
 @keyframes prepress-bildfolge {
     0%, 7.142% {
         opacity: 1;
     }
 
     7.143%, 100% {
-        opacity: 0;
-    }
-}
-
-@keyframes vorprojekt-seitenwechsel {
-    0%, 16.666% {
-        opacity: 1;
-    }
-
-    16.667%, 100% {
         opacity: 0;
     }
 }
@@ -1087,6 +1253,47 @@ h1 {
 
 .projektseite__bild--querformat-unten {
     object-position: center bottom;
+}
+
+.projektseite__galerie-zeile--grau {
+    background-color: rgba(0, 0, 0, 0.1);
+    isolation: isolate;
+}
+
+.projektseite__galerie-zeile--grau > .projektseite__bild {
+    mix-blend-mode: multiply;
+}
+
+.projektseite--portfolio .projektseite__galerie .projektseite__galerie-zeile--logo-querformat {
+    position: relative;
+    aspect-ratio: 1488 / 988;
+    overflow: hidden;
+}
+
+.projektseite--portfolio .projektseite__galerie .projektseite__galerie-zeile--logo-querformat > .projektseite__bild {
+    position: absolute;
+    top: -42%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 174%;
+    object-fit: contain;
+    transform: translateX(-50%);
+}
+
+.projektseite__galerie-zeile--gedreht {
+    position: relative;
+    aspect-ratio: 1488 / 988;
+}
+
+.projektseite--portfolio .projektseite__galerie .projektseite__galerie-zeile--gedreht > .projektseite__bild {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 66.4%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .projektseite--portfolio .projektseite__galerie--reihen .projektseite__galerie-zeile--portrait > .projektseite__bild {
