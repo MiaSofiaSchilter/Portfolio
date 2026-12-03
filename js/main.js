@@ -118,6 +118,7 @@ document.querySelectorAll("video[autoplay]").forEach((video) => {
     video.defaultMuted = true;
     video.playsInline = true;
     video.loop = true;
+    video.controls = false;
 
     function videoStarten() {
         if (video.paused) {
@@ -130,12 +131,15 @@ document.querySelectorAll("video[autoplay]").forEach((video) => {
         }
     }
 
+    // Safari kann den ersten Start versuchen, bevor die Videodaten bereit sind.
+    videoStarten();
+    video.addEventListener("loadeddata", videoStarten, { once: true });
+
     if ("IntersectionObserver" in window) {
         const sichtbarkeitBeobachten = new IntersectionObserver((eintraege, beobachter) => {
             eintraege.forEach((eintrag) => {
                 if (eintrag.isIntersecting) {
                     videoStarten();
-                    beobachter.unobserve(video);
                 }
             });
         });
@@ -144,6 +148,13 @@ document.querySelectorAll("video[autoplay]").forEach((video) => {
     } else {
         videoStarten();
     }
+
+    // Beim Zurückwechseln in Safari wird ein pausiertes Video erneut gestartet.
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            videoStarten();
+        }
+    });
 });
 
 // Das Titelfeld folgt dem Mauszeiger und zeigt den Titel des Projektlinks.
