@@ -1284,6 +1284,11 @@ h1 {
     object-fit: cover;
 }
 
+/* Dieses transparente Schriftbild wird vollständig schwarz eingefärbt. */
+.projektseite__bild--schwarz {
+    filter: brightness(0);
+}
+
 .projektseite__bild--querformat-unten {
     object-position: center bottom;
 }
