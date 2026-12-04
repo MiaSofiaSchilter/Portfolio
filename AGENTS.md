@@ -143,6 +143,12 @@ Custom Properties funktionieren in Media Queries nicht, deshalb stehen die Werte
 - Eigener Code in `js/main.js`, eingebunden mit `defer`.
 - Scripts aus `vendor/`. Die Konfiguration wird Zeile für Zeile kommentiert.
 
+## Cache-Versionierung
+
+- Alle lokalen Bilder, Videos, Stylesheets, Skripte und CSS-Ressourcen erhalten den Parameter `?v=N`.
+- Die gemeinsame aktuelle Version ist `v=1`. Bei jeder späteren Änderung an HTML, CSS, JavaScript oder Medien wird sie auf `v=2` erhöht und in allen lokalen Ressourcenverweisen der HTML- und CSS-Dateien angepasst.
+- Bei weiteren Änderungen wird die Nummer erneut überall erhöht, damit keine Ressource mit einer alten Cache-Version geladen wird.
+
 ## Kommentare im Code
 
 - Auf Deutsch und anfängerverständlich.

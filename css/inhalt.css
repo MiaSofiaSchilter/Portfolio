@@ -9,6 +9,6 @@ h1 {
 
 @font-face {
     font-family: 'schriftname';
-    src: url('schriftdatei.woff2') format('woff2');
+    src: url('schriftdatei.woff2?v=1') format('woff2');
     font-weight: 400;
 }

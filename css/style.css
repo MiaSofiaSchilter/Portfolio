@@ -1,7 +1,7 @@
 /* Die Schriftdatei liegt lokal im Projekt. */
 @font-face {
     font-family: "Stolzl";
-    src: url("../Fonts/Stolzl Book/Stolzl Book.woff2") format("woff2");
+    src: url("../Fonts/Stolzl Book/Stolzl Book.woff2?v=1") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -308,7 +308,7 @@ h1 {
     left: 0;
     width: 1.25rem;
     height: 1.875rem;
-    background: url("../bilder/mauszeiger.svg") center / contain no-repeat;
+    background: url("../bilder/mauszeiger.svg?v=1") center / contain no-repeat;
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
@@ -562,7 +562,7 @@ h1 {
     height: auto;
     margin: -6rem var(--abstand-layout) 0.5rem 0;
     object-view-box: inset(0 0 18% 0);
-    shape-outside: url("../bilder/Me/me.webp");
+    shape-outside: url("../bilder/Me/me.webp?v=1");
     shape-image-threshold: 0.1;
     shape-margin: 0.25rem;
 }
