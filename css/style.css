@@ -23,6 +23,9 @@
     --gap: 23px;
     --raster-hover-skala: 1.5;
     --raster-unschaerfe: 0.25rem;
+    --seitenrand-mobil: clamp(1rem, 8.5vw, 1.75rem);
+    --abstand-mobil: clamp(0.75rem, 4vw, 1rem);
+    --gruppenabstand-mobil: clamp(2rem, 8vw, 2.5rem);
     --offset: calc(var(--h) / 2);
     --edge: 69px;
     /* Referenzwert: --edge hat Vorrang, weil der bestehende Header nicht dazu passt. */
@@ -236,9 +239,10 @@ h1 {
     object-fit: cover;
 }
 
-/* Diese Kachel zeigt das ganze Wort, statt die Bildränder abzuschneiden. */
+/* Das Titelbild füllt die Kachel, damit keine grauen Seitenränder sichtbar sind. */
 .projekt-raster__bild--ganz {
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
 }
 
 .projekt-raster__bild--oben {
@@ -873,9 +877,11 @@ h1 {
     aspect-ratio: 2 / 3;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 64rem) {
     .projektseite--portfolio {
         display: block;
+        width: 100%;
+        margin: 0;
         padding-top: 7.5rem;
     }
 
@@ -883,14 +889,14 @@ h1 {
         position: static;
         height: auto;
         min-height: 0;
-        padding: 0 1.25rem 2.5rem;
+        padding: 0 var(--seitenrand-mobil) var(--gruppenabstand-mobil);
         gap: 0;
     }
 
     .projektseite--portfolio .projektseite__beschreibung {
         justify-content: flex-start;
         gap: 0;
-        margin: 0 0 2.5rem;
+        margin: 0 0 var(--gruppenabstand-mobil);
         padding-top: 0;
     }
 
@@ -910,8 +916,8 @@ h1 {
     }
 
     .projektseite--portfolio .projektseite__galerie {
-        gap: 1rem;
-        padding: 0 1.25rem 1.5rem;
+        gap: var(--abstand-mobil);
+        padding: 0 var(--seitenrand-mobil) 1.5rem;
     }
 
     .projektseite--portfolio .projektseite__galerie .projektseite__feld {
@@ -1370,6 +1376,11 @@ h1 {
     transform: translate(-50%, -50%) rotate(-90deg);
 }
 
+.projektseite--portfolio .projektseite__galerie .projektseite__galerie-zeile--gedreht > .projektseite__bild--vollstaendig {
+    width: 60%;
+    object-fit: contain;
+}
+
 .projektseite--portfolio .projektseite__galerie--reihen .projektseite__galerie-zeile--portrait > .projektseite__bild {
     aspect-ratio: 1653 / 2480;
     object-fit: cover;
@@ -1418,6 +1429,49 @@ p,
 .sprachwahl,
 .projektseite__kategorie {
     font-size: var(--schriftgroesse-pille);
+}
+
+@media (max-width: 64rem) {
+    .projekt-raster {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(1109px, calc(100vw - var(--seitenrand-mobil) - var(--seitenrand-mobil)), calc((100svh - 2 * var(--edge)) * 1.05619));
+        margin: 0;
+        transform: translate(-50%, -50%);
+    }
+
+    .seitenkopf--fixiert {
+        inset-inline: var(--seitenrand-mobil);
+        justify-content: center;
+    }
+
+    .seitenkopf--fixiert .seitenkopf__navigation {
+        display: flex;
+        justify-content: center;
+        gap: 0.4rem;
+        width: auto;
+    }
+
+    .seitenkopf--fixiert .seitenkopf__link {
+        padding-inline: 0.4rem;
+    }
+
+    .projektseite--portfolio .projektseite__galerie--reihen {
+        gap: var(--abstand-mobil);
+    }
+
+    .projektseite__galerie-zeile {
+        gap: var(--abstand-mobil);
+    }
+
+    .projektseite__galerie-zeile--spaltenabstand {
+        column-gap: var(--abstand-mobil);
+    }
+
+    .projektseite__galerie-zeile--ohne-abstand {
+        gap: 0;
+    }
 }
 
 
