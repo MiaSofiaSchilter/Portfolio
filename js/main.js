@@ -116,9 +116,13 @@ document.querySelectorAll("video[autoplay]").forEach((video) => {
     // Die Eigenschaften sind zusätzlich zum HTML-Attribut gesetzt, bevor play() aufgerufen wird.
     video.muted = true;
     video.defaultMuted = true;
+    video.autoplay = true;
     video.playsInline = true;
     video.loop = true;
     video.controls = false;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
 
     function videoStarten() {
         if (video.paused) {
@@ -133,7 +137,9 @@ document.querySelectorAll("video[autoplay]").forEach((video) => {
 
     // Safari kann den ersten Start versuchen, bevor die Videodaten bereit sind.
     videoStarten();
+    video.addEventListener("loadedmetadata", videoStarten, { once: true });
     video.addEventListener("loadeddata", videoStarten, { once: true });
+    video.addEventListener("canplay", videoStarten, { once: true });
 
     if ("IntersectionObserver" in window) {
         const sichtbarkeitBeobachten = new IntersectionObserver((eintraege, beobachter) => {

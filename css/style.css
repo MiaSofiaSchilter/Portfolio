@@ -948,6 +948,10 @@ h1 {
     column-gap: var(--gap);
 }
 
+.projektseite__galerie-zeile--spaltenabstand-fest {
+    column-gap: var(--gap);
+}
+
 .projektseite__galerie-zeile--drei {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1467,6 +1471,10 @@ p,
 
     .projektseite__galerie-zeile--spaltenabstand {
         column-gap: var(--abstand-mobil);
+    }
+
+    .projektseite__galerie-zeile--spaltenabstand-fest {
+        column-gap: var(--gap);
     }
 
     .projektseite__galerie-zeile--ohne-abstand {
